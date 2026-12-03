@@ -6,12 +6,12 @@ LocationLab 是一个免 Root 的 Android 定位测试工具。它通过 Android
 
 ## 下载和第一次使用
 
-1. 从 [Releases](https://github.com/lhc44/LocationLab/releases) 下载 ARM64 安装包压缩档，用支持加密 ZIP 的工具解压，再安装其中的 APK。
+1. 从 [Releases](https://github.com/lhc44/LocationLab/releases) 下载 ARM64 安装包压缩档，用支持 AES ZIP 的工具（例如 7-Zip）解压，再安装其中的 APK。解压密码由维护者单独提供。
 2. 打开手机的「开发者选项 → 选择模拟位置信息应用」，选中 LocationLab。开启系统定位，并按提示给应用定位权限。保留通知权限，方便在通知栏停止模拟。
-3. **公开包不内置百度地图 AK**。可在应用内输入一组纬度、经度，选定位置后启动模拟。在线百度底图、地图点选和地址检索需要按下文配置自己的 AK 并重新构建。
+3. 首次使用时可按提示启用百度地图，搜索地点或点地图选点；也可以直接输入经纬度。GitHub 安装包沿用已有发行配置；从仓库自行构建时，源码不附带发行用 AK，需要按下文自行申请。
 4. 测试后点「停止」，或通过前台通知停止。不要同时运行多个模拟定位应用。
 
-项目要求 Android 8.0（API 26）及以上；GitHub 安装包面向 ARM64。公开包使用独立的 `com.locationlab.app.oss` 包名，不覆盖此前的私有测试包，也不继承其收藏与历史。手机只允许选中一个模拟定位应用，切换两个版本时要重新选择。
+项目要求 Android 8.0（API 26）及以上；GitHub 安装包面向 ARM64。此发行 APK 的应用 ID 是 `com.locationlab.app.recovery`。若设备上的旧版本包名和签名与它相同，可以覆盖更新；如安装的是其他签名或其他包名的自编版，请勿假定能覆盖或迁移数据。
 
 ## 能测试什么？
 
@@ -38,7 +38,7 @@ cd LocationLab
 ./gradlew :app:signingReport
 ```
 
-Windows 使用 `gradlew.bat`。在 `app/build.gradle` 的 `defaultConfig` 里，把 `applicationId` 换成你自己的唯一标识，比如 `com.example.locationtest`。不需要为此修改 Java 的 `namespace` 或包目录。申请 AK 时使用**实际 APK 的包名**：默认是你设置的 `applicationId`；加 `-PopenSourceInstall` 会附加 `.oss`，加 `-PrecoveryInstall` 会附加 `.recovery`，两者不能一起用。开发自己的版本时通常不需要这两个参数。
+Windows 使用 `gradlew.bat`。在 `app/build.gradle` 的 `defaultConfig` 里，把 `applicationId` 换成你自己的唯一标识，比如 `com.example.locationtest`。不需要为此修改 Java 的 `namespace` 或包目录。申请 AK 时使用**实际 APK 的包名**：默认是你设置的 `applicationId`；加 `-PrecoveryInstall` 会附加 `.recovery`。开发自己的版本通常不需要此参数。
 
 ### 2. 在百度地图开放平台申请 Android AK
 

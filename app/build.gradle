@@ -15,14 +15,7 @@ android {
         String baiduAk = providers.environmentVariable('LOCATIONLAB_BAIDU_AK').orElse('').get().trim()
         manifestPlaceholders['baiduAk'] = baiduAk
         buildConfigField 'boolean', 'BAIDU_CONFIGURED', (!baiduAk.isEmpty()).toString()
-        boolean recoveryInstall = providers.gradleProperty('recoveryInstall').isPresent()
-        boolean openSourceInstall = providers.gradleProperty('openSourceInstall').isPresent()
-        if (recoveryInstall && openSourceInstall) {
-            throw new GradleException('Choose only one application ID suffix')
-        }
-        if (openSourceInstall) {
-            applicationIdSuffix '.oss'
-        } else if (recoveryInstall) {
+        if (providers.gradleProperty('recoveryInstall').isPresent()) {
             applicationIdSuffix '.recovery'
         }
         String phoneAbi = providers.gradleProperty('phoneAbi').orNull

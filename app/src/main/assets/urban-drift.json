@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "urban-drift",
+  "name": "原地漂移与末段跳点",
+  "coordinateSystem": "WGS84",
+  "samplingIntervalMs": 750,
+  "accuracyM": 7,
+  "events": [
+    {"atMs": 0, "type": "position", "lat": 39.13410, "lon": 117.20465},
+    {"atMs": 5000, "type": "moveTo", "lat": 39.13414, "lon": 117.20461, "accuracyM": 18},
+    {"atMs": 11000, "type": "moveTo", "lat": 39.13406, "lon": 117.20472, "accuracyM": 27},
+    {"atMs": 15000, "type": "moveTo", "lat": 39.13411, "lon": 117.20460, "accuracyM": 12},
+    {"atMs": 23000, "type": "jump", "lat": 39.13603, "lon": 117.20480, "accuracyM": 55}
+  ]
+}

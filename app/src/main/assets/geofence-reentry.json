@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tianjin-geofence",
+  "name": "天津 · 围栏折返",
+  "coordinateSystem": "WGS84",
+  "samplingIntervalMs": 500,
+  "accuracyM": 5,
+  "geofence": {"id": "delivery-zone", "lat": 39.12880, "lon": 117.19970, "radiusM": 55},
+  "events": [
+    {"atMs": 0, "type": "position", "lat": 39.12740, "lon": 117.19970},
+    {"atMs": 15000, "type": "hold"},
+    {"atMs": 24000, "type": "moveTo", "lat": 39.12880, "lon": 117.19970},
+    {"atMs": 31000, "type": "hold"},
+    {"atMs": 41000, "type": "moveTo", "lat": 39.12740, "lon": 117.19970}
+  ],
+  "assertions": [
+    {"source": "probe", "fenceId": "delivery-zone", "event": "geofence.enter", "count": 1},
+    {"source": "probe", "fenceId": "delivery-zone", "event": "geofence.exit", "count": 1},
+    {"source": "app", "fenceId": "delivery-zone", "event": "geofence.enter", "count": 1}
+  ]
+}

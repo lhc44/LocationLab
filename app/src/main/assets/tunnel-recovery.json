@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "tunnel-recovery",
+  "name": "隧道失锁与重定位",
+  "coordinateSystem": "WGS84",
+  "samplingIntervalMs": 500,
+  "accuracyM": 5,
+  "events": [
+    {"atMs": 0, "type": "position", "lat": 39.12907, "lon": 117.19650},
+    {"atMs": 6000, "type": "moveTo", "lat": 39.12940, "lon": 117.19822},
+    {"atMs": 7000, "type": "gap"},
+    {"atMs": 16000, "type": "jump", "lat": 39.13010, "lon": 117.20103, "accuracyM": 45},
+    {"atMs": 22000, "type": "moveTo", "lat": 39.13027, "lon": 117.20154, "accuracyM": 8}
+  ]
+}

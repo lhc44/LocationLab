@@ -1,0 +1,22 @@
+name: 定位故障
+description: 报告 Android 位置模拟、地图或回放的问题
+title: "[定位] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: LocationLab 版本、设备型号和 Android 版本
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 写出选点方式、底图、回放速度和预期结果。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 实际结果和可公开的附件
+      description: 可附场景与脱敏诊断报告。请先检查地址、坐标或文件是否适合公开。

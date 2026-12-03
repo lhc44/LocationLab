@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- Location testing is the app's main feature. Android requires explicit selection in Developer options. -->
+    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION" tools:ignore="MockLocation"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <queries>
+        <package android:name="com.baidu.BaiduMap"/>
+    </queries>
+    <application android:theme="@style/AppTheme" android:label="LocationLab"
+        android:icon="@drawable/ic_launcher" android:localeConfig="@xml/locales_config"
+        android:allowBackup="false" android:usesCleartextTraffic="false">
+        <meta-data android:name="com.baidu.lbsapi.API_KEY" android:value="${baiduAk}"/>
+        <activity android:name="com.locationlab.android.MainActivity" android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name="com.locationlab.android.SystemLocationMonitor" android:exported="false"
+            android:process=":location_monitor"/>
+        <service android:name="com.locationlab.android.SimulationService" android:exported="false"
+            android:foregroundServiceType="specialUse|location">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-started Android mock location testing session with ongoing notification and stop action"/>
+        </service>
+    </application>
+</manifest>

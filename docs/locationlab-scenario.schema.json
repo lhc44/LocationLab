@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LocationLab 场景 v1",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "coordinateSystem", "events"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "minLength": 1, "maxLength": 100},
+    "name": {"type": "string", "minLength": 1, "maxLength": 100},
+    "coordinateSystem": {"const": "WGS84"},
+    "samplingIntervalMs": {"type": "integer", "minimum": 250, "maximum": 5000, "default": 500},
+    "accuracyM": {"$ref": "#/$defs/accuracy"},
+    "events": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6000,
+      "prefixItems": [
+        {
+          "allOf": [
+            {"$ref": "#/$defs/event"},
+            {"properties": {"atMs": {"const": 0}, "type": {"const": "position"}}}
+          ]
+        }
+      ],
+      "items": {"$ref": "#/$defs/event"}
+    },
+    "geofence": {
+      "allOf": [
+        {"$ref": "#/$defs/coordinate"},
+        {
+          "required": ["id", "radiusM"],
+          "properties": {
+            "id": {"type": "string", "minLength": 1},
+            "radiusM": {"type": "number", "minimum": 1, "maximum": 50000}
+          }
+        }
+      ]
+    },
+    "assertions": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["source", "event", "fenceId", "count"],
+        "properties": {
+          "source": {"enum": ["probe", "app"]},
+          "event": {"enum": ["geofence.enter", "geofence.exit"]},
+          "fenceId": {"type": "string", "minLength": 1},
+          "count": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "coordinate": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lon": {"type": "number", "minimum": -180, "maximum": 180}
+      }
+    },
+    "accuracy": {"type": "number", "minimum": 1, "maximum": 1000},
+    "event": {
+      "type": "object",
+      "required": ["atMs", "type"],
+      "properties": {
+        "atMs": {"type": "integer", "minimum": 0, "maximum": 604800000},
+        "type": {"enum": ["position", "moveTo", "hold", "jump", "gap"]},
+        "accuracyM": {"$ref": "#/$defs/accuracy"}
+      },
+      "if": {"properties": {"type": {"enum": ["position", "moveTo", "jump"]}}},
+      "then": {"$ref": "#/$defs/coordinate"}
+    }
+  }
+}

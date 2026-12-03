@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        exclusiveContent {
+            forRepository { mavenCentral() }
+            filter { includeGroup 'com.baidu.lbsyun' }
+        }
+    }
+}
+rootProject.name = 'LocationLab'
+include ':app'
